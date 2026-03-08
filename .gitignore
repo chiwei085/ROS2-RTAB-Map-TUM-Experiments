@@ -1,0 +1,10 @@
+.cache/
+build/
+exp/*
+install/
+log/
+TUM/rgbd_dataset_freiburg1_xyz/*
+TUM/rgbd_dataset_freiburg1_desk/*
+scripts/.ruff_cache/
+scripts/.venv/
+**/__pycache__/
