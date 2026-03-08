@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>tum_dataset_tools</name>
+  <version>0.0.1</version>
+  <description>TUM RGB-D dataset replay and inspection tools for ROS 2.</description>
+  <maintainer email="yehchiwei.work@gmail.com">Yeh Chi Wei</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>rclcpp</depend>
+  <depend>rcl_interfaces</depend>
+  <depend>sensor_msgs</depend>
+  <depend>rosgraph_msgs</depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>
