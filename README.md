@@ -58,7 +58,7 @@ The official description says the Kinect is moved along all three axes of the wo
 
 `freiburg1_desk` is the next step after `xyz`. TUM explicitly recommends trying it once `xyz` works.
 
-The official description says the Kinect is pointed at four desks in a typical office environment and moved around slowly. The download page also states that it covers four tables and contains several loop closures. Compared with `xyz`, this makes `desk` larger, more scene-rich, and more SLAM-like.
+The official description says the Kinect is pointed at four desks in a typical office environment and moved around slowly, with several sweeps over the desks and several loop closures. Compared with `xyz`, this makes `desk` more scene-rich and more SLAM-like, but it is not a long sequence in the `fr2/desk` sense.
 
 ### `xyz` vs `desk`
 
@@ -69,15 +69,13 @@ The official description says the Kinect is pointed at four desks in a typical o
 | Scene coverage | Small volume on one office desk | Four tables in a typical office environment |
 | Loop closures | Not positioned as a loop-closure stress test | Explicitly contains several loop closures |
 | Typical use in this repo | Validate replay, sync, odometry, pipeline plumbing | Stress front-end, visual odometry, and SLAM stability |
-| Duration | `30.4 s` | `98.7 s` |
-| Trajectory length | `7.145 m` | `25.91 m` |
-| Mean translational speed | `0.2348 m/s` | `0.2625 m/s` |
-| Mean angular speed | `8.862 deg/s` | `14.7005 deg/s` |
+| Official duration | about `30.0 s` | `23.40 s` |
+| Local replay span (`rgb.txt`) | `26.57 s` | `20.40 s` |
 
 In one line:
 
 - `freiburg1_xyz`: small, controlled, debugging-friendly baseline
-- `freiburg1_desk`: larger, loop-rich, more realistic SLAM sequence
+- `freiburg1_desk`: short but harder, loop-rich office scan
 
 ## How To Run The Experiments
 
