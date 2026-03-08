@@ -26,6 +26,8 @@ def build_cpp_feed_cmd(
     max_diff: float,
     feed_start_delay: float,
     feed_queue_depth: int,
+    rgb_frame_id: str,
+    depth_frame_id: str,
 ) -> str:
     dataset_dir = dataset.expanduser().resolve()
     return (
@@ -34,7 +36,9 @@ def build_cpp_feed_cmd(
         f"-p rate:={rate} "
         f"-p max_diff:={max_diff} "
         f"-p start_delay_sec:={feed_start_delay} "
-        f"-p image_queue_depth:={feed_queue_depth}"
+        f"-p image_queue_depth:={feed_queue_depth} "
+        f"-p rgb_frame_id:={rgb_frame_id} "
+        f"-p depth_frame_id:={depth_frame_id}"
     )
 
 
@@ -129,6 +133,9 @@ def run_ros2(
     signal.signal(signal.SIGTERM, on_signal)
 
     odom_args = build_odom_args(profile.value)
+    tracking_frame = "camera_link"
+    rgb_frame = "openni_rgb_optical_frame"
+    depth_frame = "openni_depth_optical_frame"
 
     try:
         commands: list[tuple[str, str]] = [
@@ -136,17 +143,17 @@ def run_ros2(
                 "static_tf_rgb",
                 "ros2 run tf2_ros static_transform_publisher "
                 "--x 0 --y 0 --z 0 "
-                "--roll 0 --pitch 0 --yaw 0 "
-                "--frame-id base_link "
-                "--child-frame-id openni_rgb_optical_frame",
+                "--roll -1.5707963267948966 --pitch 0 --yaw -1.5707963267948966 "
+                f"--frame-id {tracking_frame} "
+                f"--child-frame-id {rgb_frame}",
             ),
             (
                 "static_tf_depth",
                 "ros2 run tf2_ros static_transform_publisher "
                 "--x 0 --y 0 --z 0 "
-                "--roll 0 --pitch 0 --yaw 0 "
-                "--frame-id base_link "
-                "--child-frame-id openni_depth_optical_frame",
+                "--roll -1.5707963267948966 --pitch 0 --yaw -1.5707963267948966 "
+                f"--frame-id {tracking_frame} "
+                f"--child-frame-id {depth_frame}",
             ),
         ]
 
@@ -172,6 +179,8 @@ def run_ros2(
                         max_diff=max_diff,
                         feed_start_delay=feed_start_delay,
                         feed_queue_depth=feed_queue_depth,
+                        rgb_frame_id=rgb_frame,
+                        depth_frame_id=depth_frame,
                     ),
                 )
             )
@@ -189,7 +198,7 @@ def run_ros2(
                 "rgb_topic:=/tum/rgb/image "
                 "depth_topic:=/tum/depth/image "
                 "camera_info_topic:=/tum/rgb/camera_info "
-                "frame_id:=base_link "
+                f"frame_id:={tracking_frame} "
                 "approx_sync:=true "
                 "approx_sync_max_interval:=0.02 "
                 f"topic_queue_size:={queue_size} "
